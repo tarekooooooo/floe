@@ -17,7 +17,7 @@ import {
     type ZipSource,
 } from './zipWriter';
 
-//The transfer audit's zero-dependency reader (fixtures.mjs), loaded from the
+// The transfer audit's zero-dependency reader (fixtures.mjs), loaded from the
 // skill by path, so the archive is held to the same reader the audit's
 // Download ZIP cell uses.
 type AuditReader = {
@@ -26,7 +26,6 @@ type AuditReader = {
     readZip: (buf: Buffer) => { rel: string; sha256: string }[];
 };
 let auditReaderLoaded: AuditReader | null = null;
-
 async function auditReader(): Promise<AuditReader> {
     if (auditReaderLoaded === null) {
         const here = path.dirname(fileURLToPath(import.meta.url));
@@ -45,7 +44,7 @@ const END = 22;
 const sha256 = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const bytesOf = async (blob: Blob) => new Uint8Array(await blob.arrayBuffer());
 
-//Deterministic, non-repeating content, so a slice written twice or out of
+// Deterministic, non-repeating content, so a slice written twice or out of
 // order changes the digest.
 function patterned(n: number, seed: number): Uint8Array<ArrayBuffer> {
     const out = new Uint8Array(n);
@@ -110,7 +109,7 @@ function failingBlob(size: number, okReads: number) {
     return blob;
 }
 
-describe\('planZip', () => {
+describe('planZip', () => {
     it('counts exactly what writeZip writes', async () => {
         const { archive, entries } = await build();
         const plan = planZip(entries.map((e) => ({ name: e.name, size: e.blob.size })));
@@ -216,6 +215,7 @@ describe('writeZip', () => {
         expect(parts.length).toBe(Math.ceil(archive.size / SMALL.partBytes));
         for (const n of parts.slice(0, -1)) expect(n).toBe(SMALL.partBytes);
     });
+
     // Download ZIP's progress card is drawn from these two calls
     // (hooks/useDownloadManager.ts). The writer's side stays as it is: each
     // entry is named, with its 1-based position, before its first read.
@@ -367,7 +367,7 @@ describe('fflate, pinned', () => {
     });
 });
 
-//PowerShell's Expand-Archive, the reader a Windows user is most likely to
+// PowerShell's Expand-Archive, the reader a Windows user is most likely to
 // meet (System.IO.Compression), on a file written to the OS temp folder.
 // powershell.exe on Windows, pwsh elsewhere; skipped where neither runs.
 const shell = process.platform === 'win32' ? 'powershell.exe' : 'pwsh';
